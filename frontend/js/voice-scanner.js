@@ -180,7 +180,7 @@ function handlePhotoUpload(event) {
     const reader = new FileReader();
     reader.onload = (e) => {
         const imgHtml = `<img id="mathPhotoPreview" src="${e.target.result}" style="max-width:100%; max-height:300px; border-radius:8px; margin: 15px 0;" alt="Math Problem">`;
-        const inputDiv = document.querySelector('.math-scanner .form-group');
+        const inputDiv = document.querySelector('.form-group');
         if (inputDiv) {
             const existing = document.querySelector('.photo-preview');
             if (existing) existing.remove();
@@ -198,7 +198,7 @@ async function runOCR(file) {
     const mathInput = document.getElementById('mathProblemInput');
 
     if (!window.Tesseract) {
-        if (statusEl) statusEl.textContent = 'OCR library not loaded — please ensure you are online. (You can still type the problem below manually!)';
+        if (statusEl) statusEl.textContent = 'OCR library not loaded — please ensure you are online.';
         return;
     }
 
